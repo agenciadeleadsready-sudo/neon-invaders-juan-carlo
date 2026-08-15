@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#050314">
+  <title>Neon Invaders 1984 — Juan Carlo Carmona Arqués</title>
+  <style>
+    :root{--cyan:#5dfff2;--pink:#ff48d7;--yellow:#ffe44f;--ink:#050314;--panel:#0e0a2c}
+    *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#050314;color:#fff;font-family:"Courier New",monospace;overscroll-behavior:none}
+    body{background:radial-gradient(circle at 50% 15%,#251059 0,#0a061f 40%,#03020b 100%);overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background:repeating-linear-gradient(0deg,transparent 0 3px,#000 4px)}
+    button,input{font:inherit}button{touch-action:none;-webkit-user-select:none;user-select:none}
+    .gate{position:fixed;z-index:30;inset:0;display:grid;place-items:center;padding:22px;background:radial-gradient(circle,#24104d 0,#050314 55%,#010107)}
+    .gate.hidden{display:none}.gate-box{width:min(520px,94vw);border:2px solid var(--cyan);padding:34px 28px;text-align:center;background:#08051eef;box-shadow:0 0 28px #5dfff24f,inset 0 0 45px #35105a}
+    .tri{color:var(--pink);font-size:32px;text-shadow:0 0 14px var(--pink)}.eyebrow{letter-spacing:.25em;color:var(--cyan);font-size:13px}
+    .gate h1{font-size:clamp(31px,8vw,58px);line-height:.9;margin:12px 0;color:#fff;text-shadow:4px 4px 0 #5b1591,0 0 16px var(--pink)}
+    .gate h1 em{display:block;color:var(--yellow);font-style:normal;font-size:.55em;margin-top:9px}.credit{color:#ff9ee9;font-size:13px;letter-spacing:.08em}
+    .gate label{display:block;margin:28px 0 9px;color:#fff}.gate input{width:190px;text-align:center;font-size:28px;letter-spacing:.28em;color:var(--yellow);background:#02010b;border:2px solid #7039aa;padding:12px;outline:none}.gate input:focus{border-color:var(--cyan);box-shadow:0 0 15px #5dfff277}
+    .enter,.start{display:block;margin:18px auto 10px;border:0;padding:15px 22px;background:linear-gradient(90deg,var(--pink),#8c38ff);color:#fff;font-weight:900;cursor:pointer;box-shadow:5px 5px 0 #2e0c55}.enter:active,.start:active{transform:translate(3px,3px);box-shadow:2px 2px 0 #2e0c55}
+    .hint{color:var(--yellow);font-size:12px}.error{height:18px;color:#ff735b;font-weight:bold;margin:8px 0 0}
+    header{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px max(15px,3vw);border-bottom:1px solid #5dfff23d;background:#060318cc;position:sticky;top:0;z-index:10}
+    .logo{font-weight:900;letter-spacing:.08em;font-size:clamp(17px,3.2vw,29px);text-shadow:0 0 12px var(--cyan)}.logo b{color:var(--yellow);font-size:.6em;margin-left:10px}.logo small{display:block;color:#ff8fe7;font-size:10px;margin-top:4px;letter-spacing:.1em}
+    .sound{border:1px solid #5dfff277;color:var(--cyan);background:#0d0830;padding:8px 10px;cursor:pointer}
+    main{width:min(1180px,100%);margin:auto;padding:18px}.hud{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+    .hud div{border:1px solid #5dfff244;background:#0d0927;padding:8px 10px}.hud span{display:block;color:#7beee7;font-size:11px}.hud strong{color:#fff;font-size:clamp(15px,3vw,23px)}.hud .life{color:var(--pink)}
+    .layout{display:grid;grid-template-columns:minmax(0,820px) 280px;gap:20px;align-items:start}.screen{position:relative;border:3px solid #7242ac;padding:8px;background:#010107;box-shadow:0 0 0 5px #170d3f,0 0 28px #7424b980}
+    canvas{display:block;width:100%;height:auto;aspect-ratio:4/3;background:#050319;touch-action:none}.overlay{position:absolute;inset:8px;display:grid;place-items:center;text-align:center;background:#050319c9}.overlay.hidden{display:none}.overlay-box h2{font-size:clamp(30px,7vw,66px);line-height:.9;margin:5px;color:#fff;text-shadow:4px 4px 0 #8b1897,0 0 17px var(--cyan)}
+    .overlay-box p{color:var(--cyan)}.overlay-box small{color:var(--yellow)}.start{font-size:18px}.controls{display:none;grid-template-columns:1fr 1.25fr 1fr;gap:12px;margin:18px 0 6px}
+    .controls button{min-height:70px;border:2px solid var(--cyan);background:#0e0931;color:#fff;font-size:25px;font-weight:bold;box-shadow:0 6px 0 #39206c}.controls .fire{border-color:var(--pink);background:#791f76}.controls button:active{transform:translateY(5px);box-shadow:0 1px 0 #39206c}
+    aside{border:1px solid #ff48d755;background:#0d0827;padding:18px;box-shadow:0 0 24px #ff48d71f}aside h2{font-size:29px;margin:8px 0 14px}aside h2 em{font-style:normal;color:var(--pink)}aside p{font-family:system-ui,sans-serif;color:#c8c1dc;font-size:14px;line-height:1.5}
+    .keyline{display:flex;align-items:center;gap:10px;margin:12px 0;padding:10px;background:#07041b;border-left:3px solid var(--cyan)}.key{padding:5px 8px;border:1px solid #aaa;background:#171128;color:var(--yellow);box-shadow:0 3px 0 #000}.keyline small{display:block;color:#9d96ad}.pause{width:100%;margin-top:14px;padding:11px;background:transparent;color:var(--cyan);border:1px solid var(--cyan);cursor:pointer}
+    footer{text-align:center;color:#8b86a0;font-size:11px;padding:24px 10px}.online{color:#7cff73}.online:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#7cff73;box-shadow:0 0 8px #7cff73;margin-right:6px}
+    @media(max-width:900px){.layout{grid-template-columns:1fr}aside{display:none}.controls{display:grid}main{padding:12px}.screen{padding:4px}.overlay{inset:4px}}
+    @media(max-width:500px){header{position:static}.hud div{padding:6px}.hud span{font-size:8px}.hud strong{font-size:14px}.controls button{min-height:62px}.logo small{font-size:8px}}
+  </style>
+</head>
+<body oncontextmenu="return false">
+  <section class="gate" id="gate">
+    <form class="gate-box" id="loginForm">
+      <div class="tri">▲</div><div class="eyebrow">ACCESO DEL PILOTO</div>
+      <h1>NEON INVADERS <em>1984</em></h1>
+      <div class="credit">DE JUAN CARLO CARMONA ARQUÉS</div>
+      <label for="password">INTRODUCE LA CONTRASEÑA</label>
+      <input id="password" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="••••••" autofocus>
+      <div class="error" id="error"></div>
+      <button class="enter" type="submit">ENTRAR AL JUEGO ▶</button>
+      <div class="hint">CLAVE DE ACCESO: 123456</div>
+    </form>
+  </section>
+  <header><div class="logo">▲ NEON INVADERS <b>1984</b><small>DE JUAN CARLO CARMONA ARQUÉS</small></div><button class="sound" id="sound">SONIDO: ON</button></header>
+  <main>
+    <section class="hud"><div><span>PUNTOS</span><strong id="score">000000</strong></div><div><span>RÉCORD</span><strong id="high">000000</strong></div><div><span>OLEADA</span><strong id="level">01</strong></div><div><span>VIDAS</span><strong class="life" id="lives">▲▲▲</strong></div></section>
+    <section class="layout"><div><div class="screen"><canvas id="game" width="800" height="600" aria-label="Juego Neon Invaders 1984"></canvas><div class="overlay" id="overlay"><div class="overlay-box"><small>SECTOR 7 // TIERRA</small><h2 id="overTitle">NEON<br>INVADERS</h2><p id="overText">LA ÚLTIMA LÍNEA DE DEFENSA</p><button class="start" id="start">INICIAR MISIÓN ▶</button><small>PULSA ESPACIO PARA EMPEZAR</small></div></div></div>
+      <div class="controls" id="touchControls"><button data-key="left" aria-label="Mover a la izquierda">◀</button><button class="fire" data-key="fire">FUEGO</button><button data-key="right" aria-label="Mover a la derecha">▶</button></div></div>
+      <aside><div class="eyebrow">MANUAL DEL PILOTO</div><h2>DEFIENDE<br><em>LA GALAXIA</em></h2><p>La armada alienígena ha cruzado el cinturón de Orión. Eres nuestra última oportunidad. Sin presión.</p><div class="keyline"><span class="key">←</span><span class="key">→</span><b>MOVER<small>Flechas o A / D</small></b></div><div class="keyline"><span class="key">ESPACIO</span><b>DISPARAR<small>Mantén para fuego continuo</small></b></div><div class="keyline"><span class="key">P</span><b>PAUSA<small>También tecla Esc</small></b></div><button class="pause" id="pause">PAUSAR PARTIDA</button></aside>
+    </section>
+  </main>
+  <footer>© 1984 JUAN CARLO CARMONA ARQUÉS · <span class="online">SISTEMA OPERATIVO</span> · 1 JUGADOR</footer>
+  <script>
+  (()=>{
+    'use strict';
+    const W=800,H=600,canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
+    const $=id=>document.getElementById(id), gate=$('gate'), overlay=$('overlay');
+    let muted=false,audio=null,state='idle',score=0,level=1,lives=3,high=Number(localStorage.getItem('neon1984-high')||0),px=W/2,last=performance.now(),lastShot=0,alienShot=0,dir=1,offset=0,invuln=0,flash=0,shake=0;
+    const keys=new Set(),bullets=[],particles=[],stars=Array.from({length:105},(_,i)=>({x:(i*83)%W,y:(i*47)%H,s:1+i%3,a:.25+(i%5)*.13}));let aliens=[];
+    const ui=()=>{$('score').textContent=String(score).padStart(6,'0');$('high').textContent=String(high).padStart(6,'0');$('level').textContent=String(level).padStart(2,'0');$('lives').textContent='▲'.repeat(Math.max(0,lives))||'—'};ui();
+    $('loginForm').addEventListener('submit',e=>{e.preventDefault();if($('password').value==='123456'){gate.classList.add('hidden');$('password').value='';}else{$('error').textContent='CONTRASEÑA INCORRECTA';$('password').value='';$('password').focus();}});
+    $('password').addEventListener('input',()=> $('error').textContent='');
+    function tone(f,d=.08,type='square',vol=.03){if(muted)return;try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();const o=audio.createOscillator(),g=audio.createGain();o.type=type;o.frequency.setValueAtTime(f,audio.currentTime);o.frequency.exponentialRampToValueAtTime(Math.max(45,f*.58),audio.currentTime+d);g.gain.setValueAtTime(vol,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+d);o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+d)}catch(e){}}
+    $('sound').onclick=()=>{muted=!muted;$('sound').textContent='SONIDO: '+(muted?'OFF':'ON')};
+    function wave(){aliens=[];const rows=Math.min(5,3+Math.floor((level-1)/2));for(let r=0;r<rows;r++)for(let c=0;c<9;c++)aliens.push({x:105+c*67,y:100+r*54,r,c,alive:true,p:(r+c)%2});dir=1;offset=0;alienShot=performance.now()+900;flash=performance.now()+1500}
+    function start(){state='playing';score=0;level=1;lives=3;px=W/2;bullets.length=particles.length=0;invuln=performance.now()+900;wave();overlay.classList.add('hidden');tone(660,.12);setTimeout(()=>tone(880,.18),110);ui()}
+    $('start').onclick=start;
+    function pause(){if(state==='playing')state='paused';else if(state==='paused')state='playing';$('pause').textContent=state==='paused'?'CONTINUAR':'PAUSAR PARTIDA'}$('pause').onclick=pause;
+    function fire(){const n=performance.now();if(state!=='playing'||n-lastShot<210)return;lastShot=n;bullets.push({x:px,y:H-88,vy:-9,enemy:false});tone(540,.06,'square',.02)}
+    const setKey=(k,v)=>{v?keys.add(k):keys.delete(k);if(k==='fire'&&v)fire()};
+    addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(['arrowleft','arrowright',' ','arrowup','arrowdown'].includes(k))e.preventDefault();if(k==='arrowleft'||k==='a')setKey('left',1);if(k==='arrowright'||k==='d')setKey('right',1);if(k===' '){if(state==='idle'||state==='gameover')start();else setKey('fire',1)}if(k==='p'||k==='escape')pause()},{passive:false});
+    addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(k==='arrowleft'||k==='a')setKey('left',0);if(k==='arrowright'||k==='d')setKey('right',0);if(k===' ')setKey('fire',0)});
+    document.querySelectorAll('[data-key]').forEach(b=>{const k=b.dataset.key,down=e=>{e.preventDefault();b.setPointerCapture?.(e.pointerId);setKey(k,1)},up=e=>{e.preventDefault();setKey(k,0)};b.addEventListener('pointerdown',down,{passive:false});b.addEventListener('pointerup',up,{passive:false});b.addEventListener('pointercancel',up,{passive:false});b.addEventListener('lostpointercapture',()=>setKey(k,0))});
+    const hit=(ax,ay,aw,ah,bx,by,bw,bh)=>Math.abs(ax-bx)<(aw+bw)/2&&Math.abs(ay-by)<(ah+bh)/2;
+    function explode(x,y,color,count=14){for(let i=0;i<count;i++){const a=Math.PI*2*i/count+Math.random()*.3,s=1+Math.random()*4;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:30+Math.random()*25,color})}}
+    function alien(a,n){const colors=['#65fff2','#ff4fd8','#ffe357','#8dff52','#ff7448'],c=colors[a.r%5],x=a.x+offset,y=a.y,p=4,phase=(Math.floor(n/380)+a.p)%2,B=phase?[[2,0,1,1],[7,0,1,1],[3,1,4,1],[1,2,8,2],[0,4,10,2],[2,6,2,1],[6,6,2,1],[1,7,2,1],[7,7,2,1]]:[[2,1,1,1],[7,1,1,1],[3,0,4,1],[1,2,8,2],[0,4,10,2],[1,6,2,1],[7,6,2,1],[3,7,1,1],[6,7,1,1]];ctx.fillStyle=c;ctx.shadowColor=c;ctx.shadowBlur=9;B.forEach(q=>ctx.fillRect(Math.round(x-20+q[0]*p),Math.round(y-16+q[1]*p),q[2]*p,q[3]*p));ctx.shadowBlur=0}
+    function ship(n){ctx.save();if(n<invuln)ctx.globalAlpha=.35+Math.sin(n/70)*.25;ctx.shadowColor='#56f6ff';ctx.shadowBlur=18;ctx.fillStyle='#56f6ff';ctx.fillRect(px-5,H-84,10,6);ctx.fillRect(px-14,H-78,28,6);ctx.fillRect(px-24,H-72,48,12);ctx.fillStyle='#ff4fd8';ctx.fillRect(px-7,H-72,14,8);ctx.fillStyle='#ffe357';ctx.fillRect(px-7,H-60,5,5+Math.random()*8);ctx.fillRect(px+2,H-60,5,5+Math.random()*8);ctx.restore()}
+    function draw(n){ctx.save();const sh=n<shake?(Math.random()-.5)*8:0;ctx.translate(sh,sh);const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#050319');g.addColorStop(1,'#10042a');ctx.fillStyle=g;ctx.fillRect(-10,-10,W+20,H+20);stars.forEach(s=>{ctx.globalAlpha=s.a+Math.sin(n/500+s.x)*.12;ctx.fillStyle=s.s===3?'#ff80e5':'#b9fbff';ctx.fillRect(s.x,s.y,s.s,s.s)});ctx.globalAlpha=1;ctx.strokeStyle='rgba(101,255,242,.15)';for(let y=72;y<H;y+=24){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}aliens.filter(a=>a.alive).forEach(a=>alien(a,n));bullets.forEach(b=>{ctx.shadowColor=b.enemy?'#ff7448':'#ffe357';ctx.shadowBlur=12;ctx.fillStyle=b.enemy?'#ff7448':'#fff36d';ctx.fillRect(b.x-2,b.y-7,4,14)});ctx.shadowBlur=0;particles.forEach(p=>{ctx.globalAlpha=Math.max(0,p.life/50);ctx.fillStyle=p.color;ctx.fillRect(p.x-2,p.y-2,4,4)});ctx.globalAlpha=1;if(state!=='gameover')ship(n);ctx.strokeStyle='rgba(86,246,255,.5)';ctx.beginPath();ctx.moveTo(0,H-37);ctx.lineTo(W,H-37);ctx.stroke();ctx.restore();if(n<flash&&state==='playing'){ctx.fillStyle='rgba(5,3,25,.78)';ctx.fillRect(0,H/2-55,W,110);ctx.textAlign='center';ctx.font='bold 38px monospace';ctx.fillStyle='#ffe357';ctx.fillText('OLEADA '+level,W/2,H/2+12)}if(state==='paused'){ctx.fillStyle='rgba(4,2,18,.82)';ctx.fillRect(0,0,W,H);ctx.textAlign='center';ctx.font='bold 44px monospace';ctx.fillStyle='#65fff2';ctx.fillText('PAUSA',W/2,H/2);ctx.font='18px monospace';ctx.fillStyle='#fff';ctx.fillText('PULSA P PARA CONTINUAR',W/2,H/2+38)}}
+    function gameover(){state='gameover';high=Math.max(high,score);localStorage.setItem('neon1984-high',high);$('overTitle').innerHTML='FIN DE<br>PARTIDA';$('overText').textContent='PUNTUACIÓN FINAL: '+score;$('start').textContent='JUGAR OTRA VEZ ▶';overlay.classList.remove('hidden');ui()}
+    function loop(n){const dt=Math.min(2,(n-last)/16.67);last=n;if(state==='playing'){stars.forEach(s=>{s.y+=s.s*.14*dt;if(s.y>H)s.y=0});if(keys.has('left'))px-=5.8*dt;if(keys.has('right'))px+=5.8*dt;if(keys.has('fire'))fire();px=Math.max(32,Math.min(W-32,px));bullets.forEach(b=>b.y+=b.vy*dt);particles.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=.05*dt;p.life-=dt});for(let i=particles.length-1;i>=0;i--)if(particles[i].life<=0)particles.splice(i,1);const alive=aliens.filter(a=>a.alive),speed=(.29+level*.045)*(1+(1-alive.length/aliens.length)*3.2);offset+=dir*speed*dt;if(alive.some(a=>a.x+offset>W-37)||alive.some(a=>a.x+offset<37)){dir*=-1;offset+=dir*4;alive.forEach(a=>a.y+=13);tone(105+level*6,.04,'square',.012)}if(n>alienShot&&alive.length){const lowest=alive.filter(a=>!alive.some(b=>b.c===a.c&&b.y>a.y)),s=lowest[Math.floor(Math.random()*lowest.length)]||alive[0];bullets.push({x:s.x+offset,y:s.y+18,vy:3.4+level*.22,enemy:true});alienShot=n+Math.max(330,1100-level*70)+Math.random()*650}bullets.filter(b=>!b.enemy).forEach(b=>{const a=alive.find(a=>hit(b.x,b.y,4,14,a.x+offset,a.y,38,30));if(a){a.alive=false;b.y=-100;score+=(5-a.r)*10+level*5;explode(a.x+offset,a.y,['#65fff2','#ff4fd8','#ffe357'][a.r%3]);tone(190+a.r*45,.12,'sawtooth')}});bullets.filter(b=>b.enemy).forEach(b=>{if(n>invuln&&hit(b.x,b.y,4,14,px,H-68,46,28)){b.y=H+100;lives--;invuln=n+1700;shake=n+350;explode(px,H-68,'#ff7448',26);tone(90,.4,'sawtooth',.07);ui();if(lives<=0)gameover()}});for(let i=bullets.length-1;i>=0;i--)if(bullets[i].y<-30||bullets[i].y>H+30)bullets.splice(i,1);if(alive.some(a=>a.y>=H-105)){lives=0;gameover()}else if(aliens.length&&aliens.every(a=>!a.alive)){level++;score+=500;bullets.length=0;wave();tone(660,.1);setTimeout(()=>tone(990,.2),100);ui()}}draw(n);requestAnimationFrame(loop)}requestAnimationFrame(loop);
+  })();
+  </script>
+</body></html>
