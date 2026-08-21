@@ -1,0 +1,12 @@
+{
+  "name":"Edgar Galaxy by Juan Carlos CA",
+  "short_name":"Edgar Galaxy",
+  "description":"Juego arcade espacial instalable.",
+  "start_url":"./",
+  "scope":"./",
+  "display":"standalone",
+  "background_color":"#05060f",
+  "theme_color":"#120b1f",
+  "orientation":"any",
+  "icons":[{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
