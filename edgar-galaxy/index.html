@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+<meta name="theme-color" content="#120b1f" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Edgar Galaxy" />
+<link rel="apple-touch-icon" href="./icon.svg" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<title>EDGAR GALAXY — BY JUAN CARLOS CA</title>
+<link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+<div id="cabinet">
+  <div id="cabinetDecoL"></div><div id="cabinetDecoR"></div>
+  <div id="marquee">
+    <div class="speaker"></div>
+    <div id="marqueeTitle"><div class="main">EDGAR GALAXY</div><span class="sub">BY JUAN CARLOS CA</span></div>
+    <div class="speaker"></div>
+  </div>
+
+  <div id="screenFrame">
+    <div id="screenShell">
+      <div id="shell">
+        <canvas id="game" width="960" height="540"></canvas>
+        <div id="crt"></div><div id="vignette"></div>
+        <div id="hudTop">
+          <div id="leftHud"><div class="stack red"><span>1UP</span><span class="num white" id="score">000000</span></div><div class="stack"><span class="cyan">HI-SCORE</span><span class="num white" id="hi">000000</span></div></div>
+          <div id="rightHud"><div class="stack"><span class="yellow">WAVE</span><span class="num white" id="wave">01</span></div><div class="stack"><span class="red">LIVES</span><span class="num white" id="lives">♥♥♥</span></div></div>
+        </div>
+        <button class="miniBtn" id="pauseBtn">Ⅱ</button>
+        <div id="lockScreen">
+          <div id="lockCard">
+            <div id="lockTitle">EDGAR GALAXY</div>
+            <div id="lockBy">BY JUAN CARLOS CA</div>
+            <div id="lockText"></div>
+            <input class="lockInput" id="pass1" type="password" autocomplete="new-password" inputmode="text" placeholder="Contraseña" />
+            <input class="lockInput" id="pass2" type="password" autocomplete="new-password" inputmode="text" placeholder="Repetir contraseña" />
+            <button id="lockBtn">CONTINUAR</button>
+            <div id="lockMsg"></div>
+            <div id="lockHint">La primera vez eliges tú la contraseña. Se guarda cifrada en este dispositivo.</div>
+          </div>
+        </div>
+        <div id="menu">
+          <div id="logo">EDGAR<br>GALAXY</div>
+          <div id="byline">BY JUAN CARLOS CA</div>
+          <div id="subtitle">ARCADE ORIGINAL • DELUXE CABINET EDITION</div>
+          <button id="start">PULSA START</button>
+          <div id="tips"><span class="desktop">WASD / FLECHAS · RATÓN = MOVER NAVE · CLIC IZQ = FIRE · CLIC DCHO = SPECIAL · P = PAUSA<br></span>En móvil: joystick izquierdo · FIRE · SPECIAL<br><span style="color:#ff7589">Consejo:</span> destruye sin recibir golpes para subir combo y deja que el ratón haga magia galáctica.</div>
+        </div>
+        <div id="overlayText"><div class="big" id="overlayBig"></div><div class="small" id="overlaySmall"></div></div>
+        <div id="mobileControls">
+          <div id="joyZone"><div id="joyBase"><div id="joyKnob"></div></div></div>
+          <div id="buttons"><button class="gameBtn" id="specialBtn">SPECIAL</button><button class="gameBtn" id="fireBtn">FIRE</button></div>
+        </div>
+        <div id="audioBar"><button class="miniBtn" id="soundBtn">SOUND ON</button><input id="vol" type="range" min="0" max="1" value="0.55" step="0.01" aria-label="Volumen"></div>
+        <button id="installAppBtn">INSTALAR APP</button>
+        <div id="mouseTag">MOUSE READY</div>
+        <div id="brandPlate">EDGAR GALAXY <b>BY JUAN CARLOS CA</b></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="controlPanel">
+    <div id="controlNote"><b>Controles:</b> <span class="accent">ratón</span> o teclado para mover, <span class="accent">clic izquierdo / espacio</span> para disparar, <span class="accent2">clic derecho / shift</span> para el ataque especial. Sí, ahora parece más recreativa. Ya tocaba.</div>
+    <div class="arcadeStick"></div>
+    <div id="panelButtons"><div class="panelBtn yellow"></div><div class="panelBtn red"></div></div>
+  </div>
+</div>
+
+<script src="./game.js"></script>
+</body>
+</html>
