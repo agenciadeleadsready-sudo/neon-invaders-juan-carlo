@@ -1,0 +1,9 @@
+{
+  "name":"Sandra Taxi by Juan Carlos CA",
+  "short_name":"Sandra Taxi",
+  "start_url":"./",
+  "display":"standalone",
+  "background_color":"#050613",
+  "theme_color":"#060816",
+  "icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
