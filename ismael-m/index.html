@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html lang="es">
 <head>
 <meta charset="utf-8"/>
@@ -11,7 +10,9 @@
 <meta content="ISMAEL M · Afinador cromático profesional para guitarra, bajo, ukelele y violín." name="description"/>
 <title>ISMAEL M · Afinador</title>
 <link href="styles.css" rel="stylesheet"/>
-<link href="manifest.webmanifest" rel="manifest"/><link href="icon.svg" rel="icon" type="image/svg+xml"/></head>
+<link href="manifest.webmanifest" rel="manifest"/>
+<link href="icon.svg" rel="icon" type="image/svg+xml"/>
+</head>
 <body>
 <div class="app-shell">
 <div class="ambient ambient-a"></div>
@@ -31,16 +32,16 @@
 <div class="side-copy left-copy">PRECISIÓN<br/>MÚSICA<br/>PASIÓN</div>
 <div class="side-copy right-copy">La música<br/>te encuentra</div>
 <div class="tuner-wrap">
-<svg aria-label="Medidor de afinación" class="dial" viewbox="0 0 360 240">
+<svg aria-label="Medidor de afinación" class="dial" viewBox="0 0 360 240">
 <defs>
-<lineargradient id="arcGrad" x1="0" x2="1">
+<linearGradient id="arcGrad" x1="0" x2="1">
 <stop offset="0%" stop-color="#ef5a2f"></stop>
 <stop offset="43%" stop-color="#8ba4a8"></stop>
 <stop offset="50%" stop-color="#3cff9d"></stop>
 <stop offset="57%" stop-color="#8ba4a8"></stop>
 <stop offset="100%" stop-color="#ef5a2f"></stop>
-</lineargradient>
-<filter id="glow"><fegaussianblur result="coloredBlur" stddeviation="3.8"></fegaussianblur><femerge><femergenode in="coloredBlur"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter>
+</linearGradient>
+<filter id="glow"><feGaussianBlur result="coloredBlur" stdDeviation="3.8"></feGaussianBlur><feMerge><feMergeNode in="coloredBlur"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge></filter>
 </defs>
 <path class="arc-bg" d="M 34 194 A 150 150 0 0 1 326 194"></path>
 <path class="arc-color" d="M 34 194 A 150 150 0 0 1 326 194"></path>
@@ -162,6 +163,8 @@
 <div id="modalBody"></div>
 </div>
 </dialog>
-<script src="app.js"></script>
+<script src="app1.js"></script>
+<script src="app2.js"></script>
+<script src="app3.js"></script>
 </body>
 </html>
