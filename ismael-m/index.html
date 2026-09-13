@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="#071016" name="theme-color"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/>
+<meta content="ISMAEL M" name="apple-mobile-web-app-title"/>
+<meta content="ISMAEL M · Afinador cromático profesional para guitarra, bajo, ukelele y violín." name="description"/>
+<title>ISMAEL M · Afinador</title>
+<link href="styles.css" rel="stylesheet"/>
+<link href="manifest.webmanifest" rel="manifest"/><link href="icon.svg" rel="icon" type="image/svg+xml"/></head>
+<body>
+<div class="app-shell">
+<div class="ambient ambient-a"></div>
+<div class="ambient ambient-b"></div>
+<header class="topbar">
+<button aria-label="Abrir menú" class="icon-btn" id="menuBtn">☰</button>
+<div class="brand" role="banner">
+<div class="brand-wave">⌁⌁⌁</div>
+<h1>ISMAEL M</h1>
+<p>Afinador cromático profesional</p>
+</div>
+<button aria-label="Abrir ajustes" class="icon-btn" id="settingsBtn">⚙</button>
+</header>
+<main id="mainContent">
+<section class="app-view active" data-view="tuner" id="view-tuner">
+<section class="hero-card">
+<div class="side-copy left-copy">PRECISIÓN<br/>MÚSICA<br/>PASIÓN</div>
+<div class="side-copy right-copy">La música<br/>te encuentra</div>
+<div class="tuner-wrap">
+<svg aria-label="Medidor de afinación" class="dial" viewbox="0 0 360 240">
+<defs>
+<lineargradient id="arcGrad" x1="0" x2="1">
+<stop offset="0%" stop-color="#ef5a2f"></stop>
+<stop offset="43%" stop-color="#8ba4a8"></stop>
+<stop offset="50%" stop-color="#3cff9d"></stop>
+<stop offset="57%" stop-color="#8ba4a8"></stop>
+<stop offset="100%" stop-color="#ef5a2f"></stop>
+</lineargradient>
+<filter id="glow"><fegaussianblur result="coloredBlur" stddeviation="3.8"></fegaussianblur><femerge><femergenode in="coloredBlur"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter>
+</defs>
+<path class="arc-bg" d="M 34 194 A 150 150 0 0 1 326 194"></path>
+<path class="arc-color" d="M 34 194 A 150 150 0 0 1 326 194"></path>
+<g id="ticks"></g>
+<g class="needle-group" id="needleGroup">
+<line class="needle" x1="180" x2="180" y1="187" y2="55"></line>
+<circle class="needle-dot" cx="180" cy="187" r="5"></circle>
+</g>
+<text class="zero-label" x="180" y="33">0</text>
+<text class="edge-label" x="28" y="184">-50</text>
+<text class="edge-label" x="316" y="184">+50</text>
+</svg>
+<div class="dial-center">
+<div class="note-line"><span id="noteName">—</span><sup id="octave"></sup></div>
+<div class="frequency" id="frequency">0.0 Hz</div>
+<div class="cents-readout" id="centsReadout">0 cents</div>
+<div class="status-pill waiting" id="statusPill">ACTIVA EL MICRO</div>
+</div>
+<div class="direction direction-low">BAJO</div>
+<div class="direction direction-high">ALTO</div>
+</div>
+<div class="mic-strip">
+<button aria-label="Activar o detener micrófono" aria-pressed="false" class="mic-button" id="micButton">🎙</button>
+<div aria-label="Nivel de entrada" class="level-track"><div class="level-fill" id="levelFill"></div></div>
+<div class="signal-copy" id="signalCopy">Micrófono apagado</div>
+<div aria-hidden="true" class="wave-icon">〰</div>
+</div>
+</section>
+<section class="preset-card">
+<div class="preset-tabs" id="presetTabs"></div>
+<div class="strings-head">
+<div><span class="eyebrow" id="presetTitle">Afinación estándar</span><strong id="presetSubtitle">EADGBE</strong></div>
+<button class="text-btn" id="privacyBtn">Privacidad</button>
+</div>
+<div class="strings-grid" id="stringsGrid"></div>
+</section>
+<section class="control-grid">
+<div class="control-card">
+<div class="control-title">A4 = <span id="a4Label">440</span> Hz</div>
+<div class="stepper">
+<button aria-label="Bajar A4" id="a4Minus">−</button>
+<strong id="a4Value">440</strong><span>Hz</span>
+<button aria-label="Subir A4" id="a4Plus">+</button>
+</div>
+</div>
+<button aria-pressed="false" class="control-card reference-card" id="referenceBtn">
+<span class="speaker">🔊</span>
+<span><strong>Sonido de referencia</strong><small id="referenceText">Reproduce A4 (440 Hz)</small></span>
+</button>
+</section>
+<section class="permission-card" id="permissionCard">
+<div><strong>Micrófono desactivado</strong><p>Actívalo para afinar en tiempo real. El audio se procesa solo en tu dispositivo.</p></div>
+<button id="activateMic">Activar micrófono</button>
+</section>
+</section>
+<section class="app-view" data-view="metro" id="view-metro">
+<section class="module-card metro-card">
+<div class="module-kicker">METRÓNOMO</div>
+<div class="metro-bpm"><span id="bpmValue">120</span><small>BPM</small></div>
+<div class="beat-dots" id="beatDots"></div>
+<div class="metro-controls">
+<button id="bpmMinus">−5</button>
+<button class="primary-action" id="metroStart">▶ Iniciar</button>
+<button id="bpmPlus">+5</button>
+</div>
+<input aria-label="Tempo" class="range" id="bpmSlider" max="240" min="30" step="1" type="range" value="120"/>
+<div class="segmented" id="signatureButtons">
+<button data-signature="2">2/4</button><button data-signature="3">3/4</button><button class="active" data-signature="4">4/4</button><button data-signature="6">6/8</button>
+</div>
+<button class="wide-btn" id="tapTempo">TAP TEMPO</button>
+</section>
+</section>
+<section class="app-view" data-view="tools" id="view-tools">
+<section class="module-card">
+<div class="module-kicker">GENERADOR DE TONO</div>
+<h2>Nota de referencia</h2>
+<div class="tone-note"><span id="toneNoteLabel">A4</span><small id="toneFreqLabel">440.0 Hz</small></div>
+<div class="tone-selectors">
+<label>Nota<select id="toneNote"></select></label>
+<label>Octava<select id="toneOctave"></select></label>
+</div>
+<label class="slider-label">Volumen <span id="toneVolumeLabel">8%</span><input class="range" id="toneVolume" max="30" min="1" type="range" value="8"/></label>
+<button class="wide-btn primary-action" id="tonePlay">▶ Reproducir tono</button>
+</section>
+<section class="module-card compact-info">
+<div class="module-kicker">GUÍA RÁPIDA</div>
+<div class="info-row"><span>🎸 Guitarra</span><strong>E2 · A2 · D3 · G3 · B3 · E4</strong></div>
+<div class="info-row"><span>🎸 Bajo</span><strong>E1 · A1 · D2 · G2</strong></div>
+<div class="info-row"><span>◉ Ukelele</span><strong>G4 · C4 · E4 · A4</strong></div>
+<div class="info-row"><span>♩ Violín</span><strong>G3 · D4 · A4 · E5</strong></div>
+</section>
+</section>
+<section class="app-view" data-view="chords" id="view-chords">
+<section class="module-card">
+<div class="module-kicker">ACORDES · GUITARRA</div>
+<h2>Biblioteca rápida</h2>
+<div class="chord-grid" id="chordGrid"></div>
+</section>
+<section class="module-card chord-detail" id="chordDetail">
+<div><span class="eyebrow">ACORDE SELECCIONADO</span><h2 id="chordName">C</h2></div>
+<div class="chord-fingering" id="chordFingering">x · 3 · 2 · 0 · 1 · 0</div>
+<p id="chordNotes">Notas: C · E · G</p>
+<button class="wide-btn primary-action" id="playChord">▶ Escuchar acorde</button>
+</section>
+</section>
+</main>
+<nav aria-label="Navegación principal" class="bottom-nav">
+<button class="nav-item active" data-tab="tuner"><span>〽</span><small>Afinador</small></button>
+<button class="nav-item" data-tab="metro"><span>♩</span><small>Metrónomo</small></button>
+<button class="nav-item" data-tab="tools"><span>🛠</span><small>Herramientas</small></button>
+<button class="nav-item" data-tab="chords"><span>▦</span><small>Acordes</small></button>
+</nav>
+<button class="install-btn" id="installBtn">Instalar app</button>
+</div>
+<dialog id="modal">
+<div class="modal-card">
+<button aria-label="Cerrar" class="close-btn" id="closeModal">×</button>
+<h2 id="modalTitle">ISMAEL M</h2>
+<div id="modalBody"></div>
+</div>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
